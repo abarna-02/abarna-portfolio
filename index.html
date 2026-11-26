@@ -709,7 +709,7 @@ body[data-t=glow]{--bg:#FFFFFF;--fg:#0B0B0B}
 .hx-av{flex:none;width:clamp(56px,7vw,104px);height:clamp(56px,7vw,104px);padding:3px;border-radius:24px;background:var(--grad);box-shadow:0 16px 32px -12px rgba(11,11,11,.35);rotate:6deg;transition:rotate .4s cubic-bezier(.2,.7,.2,1),scale .4s}
 .hx-av img{display:block;width:100%;height:100%;border-radius:21px;object-fit:cover;background:linear-gradient(135deg,#F4F7C8,#DCEAFA)}
 .hx-av:hover{rotate:-4deg;scale:1.08}
-.hx-p{max-width:60ch;margin:-6px auto 0;font-size:clamp(17px,1.5vw,21px);line-height:1.7;color:var(--mut2)}
+.hx-p{max-width:60ch;margin:32px auto 0;font-size:clamp(17px,1.5vw,21px);line-height:1.7;color:var(--mut2)}
 .hx-p b{color:var(--ink2);font-weight:700}
 .hx-meta{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:8px 16px;border-radius:24px;border:1px solid rgba(11,11,11,.12);font:600 14px/16px "Bricolage Grotesque",sans-serif;color:var(--ink2);background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 [data-mode=dark] .hx-meta{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.06)}
@@ -984,7 +984,18 @@ button.btn{font:inherit;font-weight:600;line-height:inherit;cursor:pointer}
 
 /* dark mode: flat background, no colour glows */
 [data-mode=dark] :is(.wd,.ev,.scene,.hring)::before{display:none}
-</style>
+/* 
+/* ===== desktop: hero fits short and wide windows ===== */
+.gs .hero.hx{height:auto;min-height:97svh;padding-bottom:clamp(24px,4svh,48px)}
+@media(min-width:761px){
+ .hx .hx-sky.vg{height:clamp(883px,min(92vw,130svh),600px)}
+ .hx-h{font-size:clamp(48px,min(7.4vw,12.5svh),112px)}
+ .hx-av{width:clamp(56px,min(7vw,12svh),104px);height:clamp(56px,min(7vw,12svh),104px)}
+ .hx-p{margin-top:clamp(14px,3svh,32px);font-size:clamp(16px,min(1.5vw,2.6svh),21px)}
+ .hx-meta{margin-top:clamp(12px,2.4svh,24px)}
+ .hx-div{margin-top:clamp(24px,6svh,72px)}
+}
+@media(min-width:761px) and (max-height:920px){.hx .hx-sky.vg{height:max(260px,80svh)}.hx-body{margin-top:-44px}} </style>
 </head>
 <body data-t="tang">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
